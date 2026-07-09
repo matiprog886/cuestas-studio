@@ -172,7 +172,7 @@
   /* smooth scroll (Lenis) + scroll dispatch ------------------ */
   let lenis = null;
   if (!reduced && window.Lenis) {
-    lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis = new Lenis({ duration: 1.05, wheelMultiplier: 1.4, touchMultiplier: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
     lenis.on("scroll", ({ scroll }) => onScroll(scroll));
     const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
