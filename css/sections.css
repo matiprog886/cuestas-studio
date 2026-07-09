@@ -165,7 +165,7 @@ body.inner .cursor-glow { display: none; }
 /* MARQUEE — editorial champagne ticker ---------------------- */
 .marquee {
   position: relative; overflow: hidden; isolation: isolate;
-  padding-block: clamp(26px, 4vw, 46px);
+  padding-block: clamp(16px, 2.4vw, 28px);
   border-block: 1px solid var(--hair);
   background:
     radial-gradient(140% 220% at 50% 50%, rgba(var(--glow),0.06), transparent 68%),
