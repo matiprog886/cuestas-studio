@@ -30,16 +30,24 @@
   /* reveal on scroll ----------------------------------------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) {
+      /* un bloque más alto que la pantalla nunca llega al 12 % visible: alcanza con que ocupe una franja */
+      if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= window.innerHeight * 0.12)) {
         e.target.classList.add("in");
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: [0, 0.01, 0.02, 0.03, 0.04, 0.06, 0.08, 0.1, 0.12], rootMargin: "0px 0px -8% 0px" });
 
   document
     .querySelectorAll(".reveal, .reveal-lines, .reveal-media, .reveal-fade, .step, .card")
     .forEach((el) => io.observe(el));
+
+  /* the hero copy never waits for scroll: on short screens its lower half sits
+     inside the observer's bottom margin and would stay hidden */
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll(".hero-copy .reveal, .hero-copy .reveal-lines")
+      .forEach((el) => el.classList.add("in"));
+  }));
 
   /* stagger helper: any .stagger > * gets incremental delay --- */
   document.querySelectorAll(".stagger").forEach((group) => {
@@ -62,11 +70,20 @@
 
   /* glow-hover cards: track pointer for spotlight ------------ */
   document.querySelectorAll(".glow-hover").forEach((card) => {
+    /* solo con movimiento real del mouse: al deslizar, las tarjetas pasan bajo el
+       puntero quieto y la luz se prendia y apagaba como un destello */
+    let px = null, py = null;
     card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const moved = px !== null && (e.clientX !== px || e.clientY !== py);
+      px = e.clientX; py = e.clientY;
+      if (!moved) return;
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
+      card.style.setProperty("--mx", px - r.left + "px");
+      card.style.setProperty("--my", py - r.top + "px");
+      card.classList.add("lit");
     });
+    card.addEventListener("pointerleave", () => { px = py = null; card.classList.remove("lit"); });
   });
 
   /* comparison toggle ---------------------------------------- */
@@ -92,8 +109,33 @@
       mockBad.hidden = pro; mockGood.hidden = !pro;
       if (listBad) listBad.hidden = pro;
       if (listGood) listGood.hidden = !pro;
-      if (url) url.textContent = pro ? "cuestasstudio.com" : "www.mi-negocio-2014.com.uy/index.html";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+      if (url) url.textContent = pro ? SITES[scene] : "www.mi-negocio-2014.com.uy/index.html";
+      if (pro) mockGood.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+      play(pro);
     };
+    /* web profesional: cuatro rubros que rotan solos hasta que alguien elige uno */
+    const SITES = { resto: "www.turestaurante.uy", mendez: "www.tuestudio.uy", lumina: "www.tuclinica.uy", terra: "www.tuinmobiliaria.uy" };
+    const tabs = [...mockGood.querySelectorAll(".pv-tabs button")];
+    const link = mockGood.querySelector(".pv-tabs a");
+    let scene = "resto", timer = 0, chosen = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (key) => {
+      scene = key;
+      mockGood.querySelectorAll(".pv").forEach((p) => p.classList.toggle("on", p.dataset.pv === key));
+      tabs.forEach((t) => {
+        const on = t.dataset.pv === key;
+        t.setAttribute("aria-pressed", String(on));
+        if (on) link.href = t.dataset.href + "#maqueta";
+      });
+      if (url) url.textContent = SITES[key];
+    };
+    const play = (on) => {
+      clearInterval(timer);
+      mockGood.classList.toggle("auto", on && !chosen);
+      if (on && !chosen) timer = setInterval(() => show(tabs[(tabs.findIndex((t) => t.dataset.pv === scene) + 1) % tabs.length].dataset.pv), 5000);
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => { chosen = true; play(false); show(t.dataset.pv); }));
+    mockGood.addEventListener("focusin", () => play(false));
     buttons.forEach((b) => b.addEventListener("click", () => setState(b.dataset.mode)));
     requestAnimationFrame(() => setState("comun"));
     window.addEventListener("resize", () => {
@@ -150,11 +192,11 @@
     const vh = window.innerHeight || 1;
     for (const el of blocks) {
       const r = el.getBoundingClientRect();
-      const enter = clampN((vh * 0.92 - r.top) / (vh * 0.42));   // rises in from below
+      const enter = clampN((vh * 0.96 - r.top) / (vh * 0.34));   // rises in from below
       const exit = clampN((vh * 0.4 - r.bottom) / (vh * 0.4));   // recedes as its tail leaves the top
       const op = 1 - 0.62 * exit;
       const ty = (1 - enter) * 14 - exit * 26;
-      const bl = (1 - enter) * 4 + exit * 6;
+      const bl = (1 - enter) * 2.5 + exit * 4;
       el.style.opacity = op.toFixed(3);
       el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
       el.style.filter = bl > 0.25 ? `blur(${bl.toFixed(1)}px)` : "none";
@@ -199,7 +241,8 @@
       e.preventDefault();
       const behavior = reduced ? "auto" : "smooth";
       if (lenis) {
-        lenis.scrollTo(toTop ? 0 : target, { offset: toTop ? 0 : -NAV_OFFSET });
+        /* lenis ya descuenta el scroll-margin de la sección */
+        lenis.scrollTo(toTop ? 0 : target, { offset: toTop ? 0 : (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) - NAV_OFFSET });
       } else if (toTop) {
         window.scrollTo({ top: 0, behavior });
       } else {

@@ -166,8 +166,8 @@
   --radius-lg: 26px;
   --radius-sm: 12px;
 
-  --maxw: 1180px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --maxw: 1680px;
+  --gutter: clamp(20px, 4vw, 64px);
 
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-serif: "Cormorant", Georgia, "Times New Roman", serif;
@@ -240,6 +240,8 @@ main { position: relative; z-index: 2; }
 section { position: relative; }
 /* tighter rhythm: the scroll-scrubbed block transitions carry the separation */
 .section-pad { padding-block: clamp(44px, 6vw, 92px); }
+/* al llegar por enlace, la cabecera fija (70px) no tapa el título */
+[id].section-pad, .demo-sec[id] { scroll-margin-top: max(0px, calc(96px - clamp(44px, 6vw, 92px))); }
 
 /* shared type ------------------------------------------------ */
 .eyebrow {
@@ -260,7 +262,7 @@ h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margi
   font-size: clamp(40px, 7.2vw, 88px);
   letter-spacing: -0.04em; line-height: 0.98;
 }
-.h2 { font-size: clamp(30px, 4.6vw, 54px); letter-spacing: -0.035em; line-height: 1.04; }
+.h2 { text-wrap: balance; font-size: clamp(30px, 4.6vw, 54px); letter-spacing: -0.035em; line-height: 1.04; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-soft); line-height: 1.6; font-weight: 420; }
 
 /* champagne accent for the key phrase (single solid color, no gradient-text) */
@@ -301,9 +303,10 @@ h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margi
 /* glass card ------------------------------------------------- */
 .card {
   position: relative; border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+  /* fondo opaco, sin backdrop-filter: dentro de .block-anim el filtro del bloque se prende
+     y apaga al deslizar, y el vidrio hacia parpadear la luz dorada fija del fondo */
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)) var(--bg);
   border: 1px solid var(--hair);
-  backdrop-filter: blur(14px);
   overflow: hidden;
 }
 .card::before {
@@ -315,7 +318,7 @@ h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margi
 /* Reveals enhance an already-visible default: content renders without JS.
    The `.js` class (set before first paint) is what opts into the motion,
    so a failed script or a headless render never ships a blank section. */
-.js .reveal { opacity: 0; transform: translateY(28px); filter: blur(8px);
+.js .reveal { opacity: 0; transform: translateY(28px); filter: blur(5px);
   transition: opacity 1s var(--ease-out), transform 1s var(--ease-out), filter 1s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
@@ -325,6 +328,8 @@ h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margi
    that rises from below with a long expo ease. */
 .reveal-lines { line-height: 1.06; }
 .js .reveal-lines .line { display: block; overflow: hidden; padding: 0.02em 0 0.08em; }
+/* la máscara agrega aire abajo: se descuenta para que todos los renglones queden a la misma distancia */
+.js .reveal-lines .line + .line { margin-top: -0.1em; }
 .js .reveal-lines .line-i { display: block; transform: translateY(108%);
   transition: transform 1.05s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
 .js .reveal-lines.in .line-i { transform: none; }

@@ -5,7 +5,8 @@ plano y editable a mano. Se sirve en Vercel con URLs limpias (`vercel.json` → 
 
 ## Estructura
 
-- `index.html` — home (servicios, sectores, proceso, precios, FAQ)
+- `index.html` — home (servicios, trabajos publicados, sectores, proceso, precios, FAQ)
+- `404.html` — página de error
 - Landings por sector:
   - `diseno-web-restaurantes-uruguay.html`
   - `diseno-web-clinicas-uruguay.html`
@@ -17,6 +18,7 @@ plano y editable a mano. Se sirve en Vercel con URLs limpias (`vercel.json` → 
 - `contacto.html` — datos de contacto (NAP) y CTAs
 - `blog.html` + `blog/*.html` — artículos
 - `css/` — `styles.css` (tokens y sistema) + `sections.css` (secciones y componentes)
+- `css/demos.css` + `js/demos.js`: maquetas interactivas de las 4 páginas por rubro (fotos en `assets/demos/`; `vista-*.webp` son las capturas de las tarjetas del inicio)
 - `js/app.js` — interacciones (Lenis, reveals, transiciones de bloque, menú mobile, contadores)
 - `assets/` — logo CS, retrato, favicons y `og-cover.png` (imagen para compartir en redes)
 - `robots.txt`, `sitemap.xml` — SEO técnico
@@ -28,8 +30,10 @@ Cada página incluye: `<title>` y meta description propios, canonical, Open Grap
 y datos estructurados JSON-LD (Organization/LocalBusiness, Person, Service, BreadcrumbList,
 FAQPage y BlogPosting según corresponda). El sitemap referencia todas las URLs indexables.
 
-Pendiente del lado del dueño: Google Analytics 4 (descomentar el bloque en `index.html` con el
-Measurement ID) y crear/verificar el Google Business Profile.
+Visitas: Vercel Web Analytics (script `/_vercel/insights/script.js` en cada página). El plan Hobby
+no registra eventos propios, así que los clics en WhatsApp no se miden.
+
+Pendiente del lado del dueño: crear y verificar el Google Business Profile.
 
 ## Despliegue
 
