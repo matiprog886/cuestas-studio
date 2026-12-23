@@ -252,6 +252,12 @@
     });
   });
 
+  /* en celular el botón de WhatsApp espera a que termine el hero, para no tapar los títulos */
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver((l) => document.documentElement.classList.toggle("hero-on", l[l.length - 1].isIntersecting),
+      { rootMargin: "-87% 0px 0px 0px" }).observe(hero);
+  }
+
   /* year ----------------------------------------------------- */
   const yr = document.querySelector("[data-year]");
   if (yr) yr.textContent = new Date().getFullYear();

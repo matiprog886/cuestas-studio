@@ -485,6 +485,13 @@ a.wa-chip:hover { background: rgba(37,211,102,0.2); border-color: rgba(37,211,10
 .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 56px; height: 56px; border-radius: 50%;
   display: grid; place-items: center; background: #25d366; color: #062b13;
   box-shadow: 0 12px 30px -8px rgba(37,211,102,0.55); transition: transform .35s var(--ease); }
+/* celular: sobre el hero queda oculto. La entrada demorada evita el destello antes de que cargue app.js */
+@media (max-width: 600px){
+  .wa-float { transition: opacity .3s, visibility .3s; }
+  .js body:has(.hero) .wa-float { animation: wa-in .3s 1.5s backwards; }
+  .hero-on .wa-float { opacity: 0; visibility: hidden; }
+}
+@keyframes wa-in { from { opacity: 0; visibility: hidden; } }
 .wa-float:hover { transform: scale(1.08) translateY(-2px); }
 .wa-float::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(37,211,102,0.5); animation: ping calc(2.4s / var(--motion)) ease-out infinite; }
 @keyframes ping { 0%{ transform: scale(1); opacity:.7; } 100%{ transform: scale(1.7); opacity:0; } }
