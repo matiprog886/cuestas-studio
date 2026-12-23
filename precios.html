@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=16" />
-<link rel="stylesheet" href="/css/sections.css?v=21" />
+<link rel="stylesheet" href="/css/styles.css?v=17" />
+<link rel="stylesheet" href="/css/sections.css?v=22" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +73,7 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
+      "mainEntity": [{"@type": "Question", "name": "¿Cuál es la diferencia entre un sitio completo y uno a medida?", "acceptedAnswer": {"@type": "Answer", "text": "El sitio completo muestra y explica: el visitante recorre tus páginas y te consulta. El proyecto a medida suma un sistema propio. Por ejemplo, además de la web puedo desarrollar un panel independiente donde administrás reservas, clientes o productos, y la integración que mantiene conectados el panel y el sitio. En la entrevista inicial definimos cuál de los dos necesitás."}},
         {
           "@type": "Question",
           "name": "¿Por qué desde USD 289?",
@@ -186,48 +186,56 @@
     <div class="wrap">
       <div class="tiers stagger">
         <article class="card tier reveal">
-          <div class="tier-flag"></div>
-          <span class="tier-name">Landing</span>
-          <div class="tier-price"><span class="cur">USD</span>289</div>
-          <p class="tier-desc">Una página potente y enfocada. Ideal para presentar tu negocio y captar contactos.</p>
-          <ul>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Diseño a medida (sin plantillas)</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Una página, varias secciones</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Optimización móvil</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Carga ultrarrápida</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SEO técnico de base</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Integración con WhatsApp</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Acompañamiento post-entrega</li>
-          </ul>
+          <div class="tp tp-una" aria-hidden="true"><div class="tp-pag"><div class="tp-rollo"><div class="tp-tapa"><img src="/assets/demos/clinica-facial.webp" alt="" loading="lazy" decoding="async" /><b>Tu piel, en buenas manos.</b><em>Consultar</em></div><i></i><i></i><span><img src="/assets/demos/clinica-recepcion.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/clinica-laser.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/clinica-serum.webp" alt="" loading="lazy" decoding="async" /></span><i></i><i></i><img src="/assets/demos/clinica-sala.webp" alt="" loading="lazy" decoding="async" /></div></div><div class="tp-guia"><b>Una página</b><span>Inicio</span><span>Servicios</span><span>Equipo</span><span>Contacto</span><i></i></div></div>
+          <h2 class="tier-name">Landing</h2>
+          <p class="tier-desc"><b>Presenta tu negocio.</b> Todo en una sola página, que se recorre de arriba abajo hasta llegar a la consulta.</p>
+          <div class="tier-price"><span class="cur">Desde USD</span>289</div>
+          <div class="tier-inc"><b>Incluye</b>
+            <ul>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Diseño a medida, sin plantillas</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Una página con las secciones que necesites</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Adaptación completa al celular</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Carga optimizada</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Bases técnicas para que Google la encuentre</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Contacto directo por WhatsApp</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Acompañamiento después de la entrega</li>
+            </ul>
+          </div>
+          <p class="tier-conv"><b>Te conviene si</b>Ofrecés un servicio principal y querés una presencia clara y directa.</p>
           <a class="btn btn-ghost" href="https://wa.me/59897731363?text=Hola%20Mat%C3%ADas.%20Me%20interesa%20una%20landing%20desde%20USD%20289." target="_blank" rel="noopener">Pedir presupuesto</a>
         </article>
         <article class="card tier featured reveal">
-          <div class="tier-flag"><span class="tier-badge">Más elegido</span></div>
-          <span class="tier-name">Sitio completo</span>
+          <div class="tp" aria-hidden="true"><div class="tp-pag izq"><img src="/assets/demos/legal-escritorio.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/legal-firma.webp" alt="" loading="lazy" decoding="async" /></div><div class="tp-pag der"><img src="/assets/demos/legal-socia.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/legal-socio.webp" alt="" loading="lazy" decoding="async" /></div><div class="tp-pag cen"><img src="/assets/demos/vista-mendez.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/legal-sala.webp" alt="" loading="lazy" decoding="async" /></div><span class="tp-m t1">Servicios</span><span class="tp-m t2">Equipo</span><span class="tp-m t3">Inicio</span></div><span class="tier-badge">Más elegido</span>
+          <h2 class="tier-name">Sitio completo</h2>
+          <p class="tier-desc"><b>Explica tu negocio.</b> Varias páginas conectadas, una para cada tema: servicios, equipo, preguntas y contacto.</p>
           <div class="tier-price quote"><span class="price-shine">Presupuesto a medida</span></div>
-          <p class="tier-desc">Varias páginas para mostrar todo tu negocio: servicios, sectores, equipo y más.</p>
-          <ul>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Todo lo de Landing</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Múltiples páginas indexables</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Estructura para crecer en SEO</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Secciones por servicio o sector</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Blog o novedades (opcional)</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Formularios y consultas</li>
-          </ul>
+          <div class="tier-inc"><b>Todo lo de Landing, más</b>
+            <ul>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Una página propia para cada servicio o sector</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Menú y recorrido entre páginas</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cada página preparada para aparecer en Google</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Formularios de consulta</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Blog o novedades (opcional)</li>
+            </ul>
+          </div>
+          <p class="tier-conv"><b>Te conviene si</b>Tenés varios servicios o públicos y cada uno necesita su propia explicación.</p>
           <a class="btn btn-primary" href="https://wa.me/59897731363?text=Hola%20Mat%C3%ADas.%20Me%20interesa%20un%20sitio%20completo%20a%20medida." target="_blank" rel="noopener">Pedir presupuesto<span class="sweep"></span></a>
         </article>
         <article class="card tier reveal">
-          <div class="tier-flag"></div>
-          <span class="tier-name">A medida</span>
+          <div class="tp tp-sis" aria-hidden="true"><div class="tp-web"><small>Tu web</small><img src="/assets/demos/vista-resto.webp" alt="" loading="lazy" decoding="async" /><img src="/assets/demos/resto-salon.webp" alt="" loading="lazy" decoding="async" /></div><div class="tp-hilo"><i></i></div><div class="tp-panel"><small>Tu panel</small><p><span>Reservas</span><b>18</b></p><p><span>Pedidos</span><b>32</b></p><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="tp-m a1">Nueva reserva</span><span class="tp-m a2"><u></u>Sincronizado</span></div>
+          <h2 class="tier-name">A medida</h2>
+          <p class="tier-desc"><b>Trabaja con tu negocio.</b> Además del sitio, desarrollo el sistema que hay detrás: un panel propio, conectado con tu web.</p>
           <div class="tier-price quote"><span class="price-shine">Presupuesto a medida</span></div>
-          <p class="tier-desc">Catálogos, e-commerce, reservas o integraciones específicas para tu operación.</p>
-          <ul>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Todo lo de Sitio completo</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Catálogo de productos o propiedades</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>E-commerce o reservas online</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Integraciones a medida</li>
-          <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Funcionalidad específica de tu rubro</li>
-          </ul>
+          <div class="tier-inc"><b>Todo lo de Sitio completo, más</b>
+            <ul>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Panel privado para administrar tu negocio</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Web y panel integrados: la información pasa de uno al otro</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Catálogo, tienda o reservas que gestionás vos</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Conexión con herramientas que ya usás</li>
+              <li><span class="mk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Funciones desarrolladas para tu forma de trabajar</li>
+            </ul>
+          </div>
+          <p class="tier-conv"><b>Te conviene si</b>Necesitás que la web resuelva parte de tu operación, no solo que la muestre.</p>
           <a class="btn btn-ghost" href="https://wa.me/59897731363?text=Hola%20Mat%C3%ADas.%20Necesito%20un%20sitio%20a%20medida%20con%20funcionalidad%20espec%C3%ADfica." target="_blank" rel="noopener">Conversemos tu caso</a>
         </article>
       </div>
@@ -258,6 +266,7 @@
     <div class="wrap">
       <div class="sec-head reveal"><h2 class="h2">Preguntas frecuentes.</h2></div>
       <div class="faq">
+        <details class="faq-item reveal"><summary><span>¿Cuál es la diferencia entre un sitio completo y uno a medida?</span><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>El sitio completo muestra y explica: el visitante recorre tus páginas y te consulta. El proyecto a medida suma un sistema propio. Por ejemplo, además de la web puedo desarrollar un panel independiente donde administrás reservas, clientes o productos, y la integración que mantiene conectados el panel y el sitio. En la entrevista inicial definimos cuál de los dos necesitás.</p></div></details>
         <details class="faq-item reveal"><summary><span>¿Por qué desde USD 289?</span><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Es el punto de partida para una landing a medida bien hecha: diseño propio, optimización móvil, SEO de base y conexión con WhatsApp. A partir de ahí, el precio crece según el alcance que tu proyecto necesite.</p></div></details>
         <details class="faq-item reveal"><summary><span>¿El precio es cerrado o por hora?</span><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Cerrado. Antes de empezar te paso un presupuesto fijo por el proyecto completo, con todo lo que incluye. Sin sorpresas ni horas extra inesperadas.</p></div></details>
         <details class="faq-item reveal"><summary><span>¿Incluye el dominio y el hosting?</span><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>El sitio se entrega listo para publicar. El dominio y el hosting se contratan aparte (son de bajo costo) y te acompaño en todo el proceso para dejarlo funcionando.</p></div></details>
@@ -330,7 +339,7 @@
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js" defer></script>
-<script src="/js/app.js?v=12" defer></script>
+<script src="/js/app.js?v=13" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

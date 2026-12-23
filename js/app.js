@@ -91,8 +91,7 @@
   if (toggle) {
     const buttons = [...toggle.querySelectorAll("button")];
     const thumb = toggle.querySelector(".thumb");
-    const mockBad = document.querySelector(".mock-bad");
-    const mockGood = document.querySelector(".mock-good");
+    const frame = document.querySelector(".preview-body");
     const listBad = document.querySelector("[data-list='comun']");
     const listGood = document.querySelector("[data-list='pro']");
     const url = document.querySelector(".preview-bar .url");
@@ -106,43 +105,122 @@
       const active = buttons.find((b) => b.dataset.mode === mode);
       moveThumb(active);
       const pro = mode === "pro";
-      mockBad.hidden = pro; mockGood.hidden = !pro;
+      frame.classList.toggle("pro", pro);
       if (listBad) listBad.hidden = pro;
       if (listGood) listGood.hidden = !pro;
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-      if (url) url.textContent = pro ? SITES[scene] : "www.mi-negocio-2014.com.uy/index.html";
-      if (pro) mockGood.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-      play(pro);
+      if (url) url.textContent = (pro ? SITES : OLD)[scene];
+      if (pro) frame.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+      if (pro) seen.add(scene);
+      const next = pro && tabs.find((t) => !seen.has(t.dataset.pv));
+      tabs.forEach((t) => t.classList.toggle("sigue", t === next));
     };
-    /* web profesional: cuatro rubros que rotan solos hasta que alguien elige uno */
     const SITES = { resto: "www.turestaurante.uy", mendez: "www.tuestudio.uy", lumina: "www.tuclinica.uy", terra: "www.tuinmobiliaria.uy" };
-    const tabs = [...mockGood.querySelectorAll(".pv-tabs button")];
-    const link = mockGood.querySelector(".pv-tabs a");
-    let scene = "resto", timer = 0, chosen = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const OLD = { resto: "www.fuego-2009.com.uy/index.html", mendez: "www.mendezasoc-2009.com.uy/home.htm", lumina: "www.lumina-2009.com.uy/index.php", terra: "www.terra-2009.com.uy/default.asp" };
+    const tabs = [...frame.querySelectorAll(".pv-tabs button")];
+    const link = frame.querySelector(".pv-tabs a");
+    let scene = "resto", timer = 0;
+    const seen = new Set();
     const show = (key) => {
       scene = key;
-      mockGood.querySelectorAll(".pv").forEach((p) => p.classList.toggle("on", p.dataset.pv === key));
+      frame.querySelectorAll(".pv, .vm").forEach((p) => p.classList.toggle("on", p.dataset.pv === key));
       tabs.forEach((t) => {
         const on = t.dataset.pv === key;
         t.setAttribute("aria-pressed", String(on));
         if (on) link.href = t.dataset.href + "#maqueta";
       });
-      if (url) url.textContent = SITES[key];
+      if (url) url.textContent = (frame.classList.contains("pro") ? SITES : OLD)[key];
     };
-    const play = (on) => {
-      clearInterval(timer);
-      mockGood.classList.toggle("auto", on && !chosen);
-      if (on && !chosen) timer = setInterval(() => show(tabs[(tabs.findIndex((t) => t.dataset.pv === scene) + 1) % tabs.length].dataset.pv), 5000);
+    /* al elegir un rubro se ve primero su web común y enseguida se transforma en la profesional:
+       así las dos versiones se ven siempre, esté como esté el switch */
+    const stop = () => { clearTimeout(timer); frame.classList.remove("cuenta"); };
+    const compareScene = (key) => {
+      stop();
+      frame.classList.add("sin");
+      setState("comun");
+      show(key);
+      frame.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+      void frame.offsetWidth;
+      frame.classList.remove("sin");
+      frame.classList.add("cuenta");
+      timer = setTimeout(() => { stop(); setState("pro"); }, 2600);
     };
-    tabs.forEach((t) => t.addEventListener("click", () => { chosen = true; play(false); show(t.dataset.pv); }));
-    mockGood.addEventListener("focusin", () => play(false));
-    buttons.forEach((b) => b.addEventListener("click", () => setState(b.dataset.mode)));
+    tabs.forEach((t) => t.addEventListener("click", () => compareScene(t.dataset.pv)));
+    buttons.forEach((b) => b.addEventListener("click", () => { stop(); toggle.classList.add("usado"); setState(b.dataset.mode); }));
     requestAnimationFrame(() => setState("comun"));
     window.addEventListener("resize", () => {
       const active = buttons.find((b) => b.classList.contains("active"));
       if (active) moveThumb(active);
     });
   }
+
+  /* pilares: cada escena se anima cuando está a la vista, de a una y en orden de lectura --- */
+  const scenes = [...document.querySelectorAll(".sc")];
+  if (scenes.length && !reduced) {
+    const visible = new Set();
+    let busy = 0;
+    const rewind = (sc) => { sc.classList.add("cero"); void sc.offsetWidth; sc.classList.remove("cero"); };
+    const next = () => {
+      if (busy) return;
+      const sc = scenes.find((x) => visible.has(x) && !x.classList.contains("play"));
+      if (!sc) return;
+      sc.classList.add("play");
+      busy = setTimeout(() => { busy = 0; next(); }, sc.matches(".sc-wa") ? 1900 : 1100);
+    };
+    const near = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+      next();
+    }, { threshold: 0.6 });
+    /* al salir del todo de la pantalla vuelve al principio, para repetirse en la próxima pasada */
+    const gone = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting && e.target.classList.contains("play")) { e.target.classList.remove("play"); rewind(e.target); }
+    }));
+    scenes.forEach((sc) => { near.observe(sc); gone.observe(sc); });
+    /* el medidor de velocidad se repite mientras se lo está viendo */
+    const speed = document.querySelector(".sc-vel");
+    if (speed) setInterval(() => { if (visible.has(speed) && speed.classList.contains("play")) rewind(speed); }, 7000);
+  } else scenes.forEach((sc) => sc.classList.add("play"));
+
+  /* proceso: la escena sigue al paso que se está leyendo --- */
+  const stage = document.querySelector(".pz");
+  if (stage) {
+    const steps = [...document.querySelectorAll(".paso")];
+    let current = 0, waiting = false;
+    const sync = () => {
+      waiting = false;
+      const box = stage.getBoundingClientRect();
+      if (box.bottom < -400 || box.top > window.innerHeight + 400) return;
+      /* línea de lectura: centro de la pantalla, o debajo de la escena cuando va fija arriba */
+      const line = window.innerWidth > 900 ? window.innerHeight * 0.5 : box.bottom + (window.innerHeight - box.bottom) * 0.45;
+      let k = 0;
+      steps.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) k = i; });
+      if (k === current) return;
+      current = k;
+      stage.dataset.paso = k + 1;
+      steps.forEach((li, i) => { li.classList.toggle("on", i === k); li.classList.toggle("hecho", i < k); });
+    };
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(sync); } };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    ask();
+  }
+
+  /* resplandor: el primer destello coincide con el momento en que la lectura llega a la frase --- */
+  const loadedAt = performance.now();
+  const shine = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target;
+    if (!e.isIntersecting) { el.classList.remove("ve"); return; }
+    if (el.classList.contains("ve")) return;
+    const before = document.createRange();
+    before.setStart(el.closest(".hero-copy, h1, h2") || el.parentNode, 0);
+    before.setEndBefore(el);
+    const words = before.toString().trim().split(/\s+/).filter(Boolean).length;
+    /* llegada de la vista + 240 ms por palabra previa; la luz tarda 1 s en entrar a la frase */
+    const arrival = performance.now() - loadedAt < 1200 ? 500 : 900;
+    el.style.setProperty("--ini", Math.min(arrival + words * 240, 4200) - 1000 + "ms");
+    el.classList.add("ve");
+  }), { rootMargin: "0px 0px -18% 0px", threshold: 0.5 });
+  document.querySelectorAll(".brillo").forEach((el) => shine.observe(el));
 
   /* count-up for hero stats ---------------------------------- */
   const counters = document.querySelectorAll("[data-count]");

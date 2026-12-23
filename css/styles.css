@@ -257,12 +257,12 @@ section { position: relative; }
   box-shadow: 0 0 12px 1px rgba(var(--glow),0.8);
 }
 
-h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
+h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.14; margin: 0; }
 .display {
   font-size: clamp(40px, 7.2vw, 88px);
   letter-spacing: -0.04em; line-height: 0.98;
 }
-.h2 { text-wrap: balance; font-size: clamp(30px, 4.6vw, 54px); letter-spacing: -0.035em; line-height: 1.04; }
+.h2 { text-wrap: balance; font-size: clamp(30px, 4.6vw, 54px); letter-spacing: -0.035em; line-height: 1.12; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-soft); line-height: 1.6; font-weight: 420; }
 
 /* champagne accent for the key phrase (single solid color, no gradient-text) */
@@ -326,7 +326,7 @@ h1, h2, h3 { font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margi
 
 /* line-mask reveal — the hero signature. Each .line clips an inner .line-i
    that rises from below with a long expo ease. */
-.reveal-lines { line-height: 1.06; }
+.reveal-lines { line-height: 1.1; }
 .js .reveal-lines .line { display: block; overflow: hidden; padding: 0.02em 0 0.08em; }
 /* la máscara agrega aire abajo: se descuenta para que todos los renglones queden a la misma distancia */
 .js .reveal-lines .line + .line { margin-top: -0.1em; }
